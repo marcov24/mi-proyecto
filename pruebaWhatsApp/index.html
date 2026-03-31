@@ -1,0 +1,138 @@
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pruebawhatsapp</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html> -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador Camiones</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f0f2f5; }
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        h2 { text-align: center; color: #333; }
+        label { display: block; margin-top: 15px; font-weight: bold; color: #555; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        
+        button { width: 100%; margin-top: 25px; padding: 12px; background-color: #0056b3; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold;}
+        button:hover { background-color: #004494; }
+        
+        .nota { font-size: 12px; color: #777; margin-top: 10px; text-align: center;}
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🚚 Alerta de Camiones</h2>
+    
+    <label>📢 Enviar a:</label>
+    <select id="target">
+        <option value="todos">Todos los Grupos</option>
+        <option value="grupo 1">Grupo 1 (n8n)</option>
+        <option value="grupo 2">Grupo 2 (Admin)</option>
+        <option value="grupo 3">Grupo 3</option>
+    </select>
+
+    <label>Título de la Notificación:</label>
+    <input type="text" id="titulo" value="Cambio de Estado de Camión">
+
+    <label>Número de Camión:</label>
+    <input type="number" id="truckNumber" placeholder="Ej: 54">
+
+    <label>Tipo de Evento (Variant):</label>
+
+    <select id="variant" onchange="mostrarAccionInfo()">
+        <option value="warning">⚠️ Warning (Mantenimiento/Fallo)</option>
+        <option value="info">ℹ️ Info (Llegada/Salida)</option>
+        <option value="success">✅ Success (Operativo)</option>
+    </select>
+
+    <div id="accionInfoDiv" style="display:none; margin-top:10px;">
+        <label>Acción:</label>
+        <select id="accionInfo">
+            <option value="llego">Llegada</option>
+            <option value="salio">Salida</option>
+        </select>
+    </div>
+
+    <button onclick="enviarAlerta()">Enviar Notificación</button>
+    <p class="nota">Esto enviará los datos a tu Webhook de n8n</p>
+</div>
+
+<script>
+    function mostrarAccionInfo() {
+        const variante = document.getElementById('variant').value;
+        const div = document.getElementById('accionInfoDiv');
+        if (variante === 'info') {
+            div.style.display = 'block';
+        } else {
+            div.style.display = 'none';
+        }
+    }
+
+    function enviarAlerta() {
+        // --- 🔴 PEGA AQUÍ TU URL DE N8N (Test o Producción) ---
+        const webhookUrl = "https://n8n-n8n.zqhqmv.easypanel.host/webhook-test/7c666425-ef22-4434-8786-dae12c594799"; 
+        // ------------------------------------------------------
+
+        const destino = document.getElementById('target').value;
+        const numCamion = document.getElementById('truckNumber').value || "00";
+        const variante = document.getElementById('variant').value;
+        const titulo = document.getElementById('titulo').value;
+
+        // Definir el mensaje según la variante
+        let mensaje = "";
+        if (variante === "warning") {
+            mensaje = `⚠️ El Camion ${numCamion} entro en mantenimiento`;
+        } else if (variante === "info") {
+            const accion = document.getElementById('accionInfo').value;
+            if (accion === 'llego') {
+                mensaje = `ℹ️ El Camion ${numCamion} llegó a la base`;
+            } else {
+                mensaje = `ℹ️ El Camion ${numCamion} salió de la base`;
+            }
+        } else if (variante === "success") {
+            mensaje = `✅ El Camion ${numCamion} está operativo`;
+        } else {
+            mensaje = `El Camion ${numCamion} tiene un evento`;
+        }
+
+        // Armamos el JSON tal cual lo pide el sistema
+        const datos = {
+            target: destino,
+            title: titulo,
+            message: mensaje, 
+            variant: variante
+        };
+
+        // Enviamos
+        fetch(webhookUrl, {
+            method: "POST",
+            headers: { 
+                "Content-Type": "application/json",
+                "authorization": "gunjop123"
+            },
+            body: JSON.stringify(datos)
+        })
+        .then(res => {
+            if(res.ok) alert("✅ Enviado a n8n");
+            else alert("❌ Error al enviar");
+        })
+        .catch(err => console.error(err));
+    }
+
+    // Mostrar el campo acción si la página carga con info seleccionado
+    window.onload = mostrarAccionInfo;
+</script>
+
+</body>
+</html>

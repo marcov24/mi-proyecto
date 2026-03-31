@@ -1,0 +1,78 @@
+.sidebar--container {
+  position: fixed;
+  left: 0px;
+  top: 0px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  padding: 0px 0px 20px 0px;
+  width: 40px;
+  height: 100%;
+  max-width: 40px;
+  background-color: #1e1e1e;
+  transition: all 0.5s ease-in-out;
+}
+
+.list-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.list-header .collapsed-icon {
+  display: block;
+  min-width: 20px;
+}
+
+.logo--container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 10px;
+  height: 60px;
+  width: 100%;
+}
+
+.logo-collapsed {
+  height: 40px;
+  width: 40px;
+}
+
+.logo-expanded {
+  height: 30px;
+  max-width: 0px;
+}
+
+.sidebar--container a {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 15px;
+  padding: 0px 10px 0px 10px;
+}
+
+.sidebar--container span {
+  opacity: 0;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: all 1s ease-in-out;
+}
+
+.sidebar--container:hover {
+  width: 100%;
+  max-width: 250px;
+}
+.sidebar--container:hover span {
+  opacity: 1;
+}
+.sidebar--container:hover .list-header .expanded-icon {
+  display: block;
+}
+.sidebar--container:hover .logo-collapsed {
+  max-width: 0px;
+}
+
+.sidebar--container:hover .logo-expanded {
+  max-width: initial;
+}

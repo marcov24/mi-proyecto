@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Grotesk:wght@300..700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #04c285;
+  --color-secondary: #ff3a3a;
+  --color-warning-500: #f79009;
+  --color-background: #FFFFFF;
+}
+
+* {
+  font-family: "Space Grotesk", sans-serif;
+  text-decoration: none;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  outline: none;
+}
+#root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0 auto;
+  padding: 0px;
+  text-align: center;
+  color: black;
+}
+
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #ffffff50;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #a7a7a750;
+  border-radius: 4px;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);  
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* ----------------Estilos MENU----------------*/
+.hamburger {
+  cursor: pointer;
+}
+
+.hamburger svg {
+  height: 1.5em;
+  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.line {
+  fill: none;
+  stroke: #ff5556;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+              stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.line-top-bottom {
+  stroke-dasharray: 12 63;
+}
+
+/* 🔁 Aquí usamos la clase .active en lugar de input:checked */
+.hamburger.active svg {
+  transform: rotate(-45deg);
+}
+
+.hamburger.active svg .line-top-bottom {
+  stroke-dasharray: 20 300;
+  stroke-dashoffset: -32.42;
+}
+
+/* ----------------Estilos MENU----------------*/
+/* .Item-menu a svg {
+  display: flex;
+  opacity: 0;
+  transition: transform 1s cubic-bezier(.165,.84,.44,1);
+  transition: all .5s ease-in-out;
+  will-change: transform;
+  transform: translateX(-.5rem);
+  stroke: white;
+} */
+
+ /* .Item-menu a span {
+  color:white;
+  display: flex;
+  transition: transform 1s cubic-bezier(.165,.84,.44,1);
+  transition: all .5s ease-in-out;
+  will-change: transform;
+  transform: translateX(-.4rem);
+} */
+
+/* .Item-menu a:hover>span {
+  color: #ff5556;
+  transform: translateX(.2rem)
+} */
+
+/* .Item-menu a:hover>svg {
+  display: block;
+  opacity: 1;
+  transform: translateX(0);
+} */
+
+ul:has(.Item-menu:hover) .Item-menu {
+  opacity: 0.5;
+  transition: opacity 1s cubic-bezier(.165,.84,.44,1);
+}
+
+ul:has(.Item-menu:hover) .Item-menu:hover {
+  opacity: 1 !important;
+  transition: opacity 1s cubic-bezier(.165,.84,.44,1);
+}
+
+/* ----------------Estilos AG-GRID----------------*/
+
+.ag-header-cell-label {
+  white-space: normal !important; /* Permite el salto de línea */
+  line-height: 1.2;
+  text-align: center;
+}
+
+.multiline-header .ag-header-cell-label {
+  justify-content: center; /* Opcional: centrar texto */
+  align-items: center;
+}
+
+.ag-header-allow-overflow {
+  height: 38px !important;
+}
+.ag-header-cell {
+  height: 38px !important;
+}
+
+/* ----------------MAP LEAFLET----------------*/
+.leaflet-control-layers {
+  display: none !important;
+}
+
+/* ----------------Estilos GeofenceStats----------------*/
+.custom-scrollbar {
+  overflow-y: auto; 
+  height: 200px;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff50 transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #ffffff50;
+  border-radius: 4px;
+}
+
+/* ----------------Estilos ProgressBar----------------*/
+.progress-bar--container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 10px 10px;
+  border: 1px solid #dfe0e6;
+  &.small {
+    margin: 0px;
+    height: 25px;
+    .progress-bar-label {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      z-index: 2;
+      font-size: 13px;
+      color: #48484b;
+      b {
+        color: #000000
+      }
+    }
+  }
+  .currentValue-bar {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: 1;
+    height: 100%;
+    background-color: #d5d5de;
+  }
+  .progress-bar-label {
+    z-index: 3;
+    font-size: 13px;
+    color: #48484b;
+    b {
+      color: #000000
+    }
+  }
+  .progress-bar-label-difference {
+    position: absolute;
+    left: 0px;
+    bottom: 100%;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    margin: 2px 0px;
+  }
+}
+
+/*----------------handsontable----------------*/
+
+.handsontable th {
+  background-color: #959493  !important;
+  color: #ffffff !important;
+  text-transform: uppercase !important;
+  font-weight: bold !important;          
+}
+
+/* Solo encabezados de columnas (no los de fila) */
+.handsontable .ht_clone_top th {
+  background-color:#E60000  !important;
+  color: #fff !important;
+}
+
+.handsontable td,
+.handsontable th {
+  border-color: #E6000030 !important;
+}
+
+.handsontable {
+  --ht-header-active-border-color: #E60000;
+  --ht-header-active-background-color: #E60000;
+  --ht-header-row-active-background-color: #E60000;
+  --ht-cell-selection-border-color: #E60000;
+  --ht-scrollbar-thumb-color: #dbdbdb;
+  --ht-cell-autofill-background-color: #E60000;
+  --ht-cell-autofill-border-color: #E60000;
+  --ht-cell-selection-background-color: #E60000;
+  --ht-cell-editor-border-color: #E60000;
+}
+
+.ht-fase-dropdown {
+  position: relative;
+  padding-right: 16px !important; /* Espacio para la flecha */
+}
+
+.ht-fase-dropdown::after {
+  content: "▼";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: #E60000;
+  pointer-events: none;
+}
+
+
+.handsontable .columnSorting.sortAction {
+  max-width: 100% !important;  
+}
+
+.htCore {
+  z-index: 99;
+}
+
+.handsontable .ht-fase-dropdown {
+  background-color: #E6000020 !important;
+}
+
+
+.handsontable .ht-total-row.htDimmed {
+  background-color: #3c3c3c !important;
+  font-weight: bold !important;
+  color: white !important;
+}
+.handsontable .ht-total-row-2.htDimmed {
+  background-color: #595859 !important;
+  font-weight: bold !important;
+  color: white !important;
+}
+
+.ht-row-even {
+  background-color: #E6000015 !important;
+}
+
+.total-header-cell {
+  background-color: #e0f0ff !important; 
+}
+
+.handsontable .ht_clone_top thead tr:nth-child(2) th,
+.handsontable .ht_clone_top_left_corner thead tr:nth-child(2) th,
+.handsontable .ht_master thead tr:nth-child(2) th {
+  background-color: #3c3c3c !important;
+}

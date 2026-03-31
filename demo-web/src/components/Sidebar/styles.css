@@ -1,0 +1,138 @@
+.sidebar--container {
+  position: fixed;
+  left: 0px;
+  top: 0px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  padding: 0px 0px 20px 0px;
+  width: 70px;
+  height: 100%;
+  max-width: 70px;
+  background-color: #E0E1E1;
+  transition: all 0.5s ease-in-out;
+  cursor: pointer;
+}
+
+.sidebar--container:hover {
+  background-color: #111;
+}
+
+.list-header .collapsed-icon {
+  display: block;
+  min-width: 20px;
+}
+
+.logo--container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 10px;
+  height: 60px;
+  width: 100%;
+}
+
+.logo-collapsed {
+  height: 25px;
+  width: 25px;
+}
+
+.logo-expanded {
+  height: 25px;
+  max-width: 0px;
+}
+
+.sidebar--container:hover span {
+  opacity: 1;
+  max-width: 100%;
+}
+
+.sidebar--container:hover {
+  width: 100%;
+  max-width: 250px;
+}
+
+.sidebar--container:hover .list-header .expanded-icon {
+  display: block;
+}
+
+.sidebar--container:hover .logo-collapsed {
+  max-width: 0px;
+}
+
+.sidebar--container:hover .logo-expanded {
+  max-width: initial;
+}
+
+.icon-wrapper {
+  width: 40px;
+  height: 30px;
+  min-width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.menu-section {
+  position: relative;
+}
+
+.menu-section::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 1px;
+  background-color: #B1B0B1;
+}
+
+.sidebar--container:hover .menu-section::after {
+  background-color: #373737;
+  width: 100%;
+}
+
+.sidebar--container:not(:hover) .menu-title,
+.sidebar--container:not(:hover) .expanded-icon {
+  display: none;
+}
+
+.sidebar--container:hover .menu-title,
+.sidebar--container:hover .expanded-icon {
+  display: inline-flex;
+}
+
+.sidebar--container:not(:hover) .list-header {
+  justify-content: center;
+}
+
+.sidebar--container .list-header {
+  justify-content: start;
+  padding: 0px 10px;
+}
+
+.sidebar--container:not(:hover) .list-header {
+  width: 36px;
+  justify-content: center;
+}
+
+.sidebar--container:hover .list-header {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.sidebar--container:not(:hover) .menu-section ul {
+  display: none;
+}
+
+.sidebar--container:not(:hover) .others {
+  display: none;
+}
+
+.sidebar--container:not(:hover) .config-navigation--container {
+  display: none;
+}

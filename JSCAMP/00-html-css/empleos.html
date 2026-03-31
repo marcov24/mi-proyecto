@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>DevJobs - Empleos</title>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Listado con empleos y filtros para encontrar el trabajo ideal" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>
+        <svg class="h-8 w-8 text-primary" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd">
+          </path>
+        </svg>
+        DevJobs
+      </h1>
+      <nav>
+        <a href="./index.html">Inicio</a>
+        <a href="">Empleos</a>
+        <a href="">Empresas</a>
+        <a href="">Salarios</a>
+      </nav>
+      <div class="user-actions">
+        <a href="">Subir CV</a>
+        <img src="./background.webp" alt="foto de perfil" width="40" />
+      </div>
+    </header>
+
+    <main>
+      <section class="jobs-search">
+        <h1>Encuentra tu próximo trabajo</h1>
+        <p>Explora miles de oportunidades en el sector tecnológico.</p>
+        <form class="empleos-search-form" role="search">
+          <div class="search-bar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"    fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"   stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+              <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+              <path d="M21 21l-6 -6" />
+            </svg>
+            <input name="search" id="empleos-search-input" required type="text" placeholder="Buscar trabajos, empresas o habilidades" />
+          </div>
+          <div class="search-filters">
+            <select name="technology" id="filter-technology">
+              <option value="">Tecnología</option>
+              <hr />
+              <optgroup label="Tecnologías populares">
+                <option value="javascript">Javascript</option>
+                <option value="python">Python</option>
+                <option value="react">React</option>
+                <option value="nodejs">Node.js</option>
+              </optgroup>
+              <option value="java">Java</option>
+              <hr />
+              <option value="csharp">C#</option>
+              <option value="c">C</option>
+              <option value="cpp">C++</option>
+              <hr />
+              <option value="ruby">Ruby</option>
+              <option value="php">PHP</option>
+            </select>
+            <select name="location" id="filter-location">
+              <option value="">Ubicación</option>
+              <hr />
+              <option value="remote">Remoto</option>
+              <option value="cdmx">Ciudad de México</option>
+              <option value="gua">Guadalajara</option>
+              <option value="mtY">Monterrey</option> 
+              <option value="other">Otra</option>
+            </select>
+            <select name="type-contract" id="filter-type-contract">
+              <option value="">Tipo de contrato</option>
+              <hr />
+              <option value="practica">Práctica</option>
+              <option value="planilla">Planilla</option>
+              <option value="freelance">Freelance</option>
+            </select>
+            <select name="experience-level" id="filter-experience-level">
+              <option value="">Nivel de experiencia</option>
+              <hr />
+              <option value="junior">Junior</option>
+              <option value="semi-senior">Semi Senior</option>
+              <option value="senior">Senior</option>
+            </select>
+          </div>
+        </form>
+      </section>
+      <section>
+        <h2>Resultados de búsqueda</h2>
+        <div class="jobs-listings">
+          <article class="job-listing-card">
+            <div class="job-info">
+              <h3>Ingeniero de Software</h3>
+              <small>Tech Solutions Inc. | Remoto</small>
+              <p>Buscamos un ingeniero de software con experiencia en desarrollo web y conocimientos en JavaScript, React y Node.js. El candidato ideal debe ser capaz de trabajar en equipo y tener buenas habilidades de comunicación.</p>
+            </div>
+            <button>Aplicar</button>
+          </article>
+          <article class="job-listing-card">
+            <div class="job-info">
+              <h3>Analista de Datos</h3>
+              <small>Data Driven Co. | Ciudad de México</small>
+              <p>Estamos buscando un analista de datos con experiencia en el manejo de grandes conjuntos de datos y herramientas de visualización. Se requiere conocimiento en SQL, Python y R.</p>
+            </div>
+            <button>Aplicar</button>
+          </article>
+          <article class="job-listing-card">
+            <div class="job-info">
+              <h3>Desarrollador de Aplicaciones Móviles</h3>
+              <small>Mobile Apps Ltd. | Guadalajara</small>
+              <p>Buscamos un desarrollador de aplicaciones móviles con experiencia en iOS y Android. El candidato debe tener conocimientos en Swift, Kotlin y el desarrollo de interfaces de usuario.</p>
+            </div>
+            <button>Aplicar</button>
+          </article>
+          <article class="job-listing-card">
+            <div class="job-info">
+              <h3>Ingeniero de DevOps</h3>
+              <small>Cloud Services SA | Remoto</small>
+              <p>Estamos buscando un ingeniero de DevOps con experiencia en la gestión de infraestructura en la nube, automatización de procesos y herramientas de integración continua. Se requiere conocimiento en AWS, Azure o GCP.</p>
+            </div>
+            <button>Aplicar</button>
+          </article>
+        </div>
+        <nav class="pagination">
+          <a href="#">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M15 6l-6 6l6 6" />
+            </svg>
+          </a>
+          <a href="#">1</a>
+          <a href="#">2</a>
+          <a href="#">3</a>
+          <a href="#">4</a>
+          <a href="#">5</a>
+          <a href="#">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round"
+            class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M9 6l6 6l-6 6" />
+            </svg>
+          </a>
+        </nav>
+      </section>
+    </main>
+
+    <footer style="padding-bottom: 2000px;">
+      <small>&copy; 2025 DevJobs. Todos los derechos reservados.</small>
+      <nav>
+        <a>Términos de servicio</a>
+        <a>Política de privacidad</a>
+        <a>Contacto</a>
+      </nav>
+    </footer>
+  </body>
+</html>

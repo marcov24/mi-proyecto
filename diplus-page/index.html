@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiPlus Dashboard Gallery</title>
+    <meta name="description" content="Galería visual de paneles de control y métricas de rendimiento.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">DIPLUS <span class="by-text">by Gunjop</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#objetivo">Objetivo</a></li>
+            <li><a href="#instalacion">Instalación</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <h1>Plataforma DIPLUS</h1>
+            <p class="subtitle">Soluciones avanzadas de análisis y gestión operativa desarrolladas por Gunjop.</p>
+            <p class="description">
+                DIPLUS es la respuesta integral de Gunjop para la optimización de procesos mineros y logísticos.
+                Mediante el uso de dashboards intuitivos y métricas en tiempo real, transformamos datos complejos en
+                decisiones estratégicas.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <section id="objetivo" class="info-section">
+            <h2>Objetivo</h2>
+            <p>Gunjop DIPLUS es una plataforma de inteligencia minera diseñada para convertir el flujo masivo de datos provenientes de la telemetría en decisiones estratégicas simplificadas. Su arquitectura se centra en la eficiencia energética, específicamente en la reducción del gasto operativo derivado del consumo de combustible en flotas de acarreo de gran escala.</p>
+        </section>
+
+        <section id="instalacion" class="info-section">
+            <h2>Instalación</h2>
+            <div class="install-grid">
+                <div class="install-card">
+                    <h3>¿Cómo se instala?</h3>
+                    <p>Integración rápida y no intrusiva mediante dispositivos plug-and-play conectados a la telemetría
+                        del vehículo.</p>
+                </div>
+                <div class="install-card" id="trucks-card">
+                    <h3>¿En qué camiones?</h3>
+                    <p>Compatible con toda la gama de camiones mineros (CAEX) de Caterpillar, Komatsu, Liebherr, así
+                        como flotas de transporte logístico.</p>
+                </div>
+                <div class="install-card highlight">
+                    <h3>% ROI</h3>
+                    <div class="roi-value">+15%</div>
+                    <p>Mejora estimada en eficiencia de combustible y ciclo de vida de componentes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="info-section">
+            <h2>Contacto</h2>
+            <div class="contact-info">
+                <p>Para más información, contáctanos a través de:</p>
+                <ul>
+                    <li><a href="mailto:andre.jove@gunjop.com">andre.jove@gunjop.com</a></li>
+                    <li><a href="mailto:cesar.benavides@gunjop.com">cesar.benavides@gunjop.com</a></li>
+                    <li><a href="mailto:info@gunjop.com">info@gunjop.com</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <div id="gallery-grid" class="gallery-grid">
+            <!-- Images will be injected here by script.js -->
+        </div>
+    </main>
+
+    <div id="image-modal" class="modal">
+        <span class="close-btn">&times;</span>
+        <button class="nav-btn prev-btn" id="prev-btn">&#10094;</button>
+        <img class="modal-content" id="modal-img" alt="Vista previa ampliada">
+        <button class="nav-btn next-btn" id="next-btn">&#10095;</button>
+        <div class="modal-caption" id="modal-caption"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 DiPlus Analytics. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
